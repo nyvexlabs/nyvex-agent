@@ -26,7 +26,7 @@ Crée d'abord un code d'appareil dans Nyvex (**Appareils → Ajouter**). Il est 
 ### Windows (PowerShell en administrateur)
 
 ```powershell
-iwr -UseBasicParsing https://raw.githubusercontent.com/utilisateur17/nyvex-agent/4ecc7b82dd2f4ba2b21baa0148b82e86b501b8d7/nyvex_agent.ps1 -OutFile $env:TEMP\nyvex_agent.ps1
+iwr -UseBasicParsing https://raw.githubusercontent.com/nyvexlabs/nyvex-agent/4ecc7b82dd2f4ba2b21baa0148b82e86b501b8d7/nyvex_agent.ps1 -OutFile $env:TEMP\nyvex_agent.ps1
 if ((Get-FileHash $env:TEMP\nyvex_agent.ps1).Hash -ne '6D223C53A6E12A781F65273881403A33F91871A9BCF06A7D612D9ACB5E7DE441') { Remove-Item $env:TEMP\nyvex_agent.ps1; throw 'Empreinte invalide : fichier modifié, NE PAS INSTALLER.' }
 cd $env:TEMP
 powershell -ExecutionPolicy Bypass -File .\nyvex_agent.ps1 -Inscrire -Serveur https://app.nyvexlabs.fr -Code TON_CODE
@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File .\nyvex_agent.ps1 -Installer
 ### Linux
 
 ```bash
-curl -fsSLo nyvex_agent.py https://raw.githubusercontent.com/utilisateur17/nyvex-agent/4ecc7b82dd2f4ba2b21baa0148b82e86b501b8d7/nyvex_agent.py
+curl -fsSLo nyvex_agent.py https://raw.githubusercontent.com/nyvexlabs/nyvex-agent/4ecc7b82dd2f4ba2b21baa0148b82e86b501b8d7/nyvex_agent.py
 echo "48393378b8b8b9e83509944c5d9af3700afa7ad73c141112be5fc1ae66c93e0d  nyvex_agent.py" | sha256sum -c - || { rm -f nyvex_agent.py; echo "Empreinte invalide : NE PAS INSTALLER"; }
 python3 nyvex_agent.py inscrire --serveur https://app.nyvexlabs.fr --code TON_CODE
 python3 nyvex_agent.py une-fois
